@@ -88,6 +88,14 @@ Fosun and Women in Entrepreneurship are single lines with nothing behind them.
 
 ## Margin notes
 
+A citation mark travels with the word it belongs to, wrapped together in a `.cite`
+span set to `nowrap`. The mark is a `<button>`, which browsers lay out as an atomic
+inline-block however it is styled, and a line may break in front of an atomic box
+whatever the text around it says: on a phone that stranded the number alone at the
+start of a line. A word joiner does not stop it and `display: inline` on a button is
+ignored, so the fix is in the markup. The note inside that span needs
+`white-space: normal` put back, or it inherits the nowrap and runs off the page.
+
 A citation is a mark in the text and a note in the gutter. **The target is the whole
 line, not the mark.** A mark is nine pixels of raised superscript, and making a reader
 hunt for it is the opposite of what a footnote is for, so the pointer anywhere on a line
@@ -163,6 +171,32 @@ lighting a whole one paints a line clean across the drawing.
 The drawing itself is unchanged: a metaball field for the cerebrum and the cerebellum, a
 bisection out to the implied surface, and fibres that walk it following the contours of a
 gyral noise function. The seed is fixed, so the same brain is drawn every time.
+
+## Widths
+
+Three layouts, and the reading column is 34em in all of them.
+
+| Viewport | Rail | Gutter | Flight plan furniture |
+|---|---|---|---|
+| under 66rem | above the text | none | hidden |
+| 66rem to 80rem | fixed, left | none | hidden |
+| 80rem and up | fixed, left | 22.5rem | curved rail, brain, sticky year |
+
+**The gutter and the fixed rail used to arrive together at 66rem, and that was a
+bug.** Opening the 22.5rem gutter on a 1060px window left 332px for the text,
+down from 544px at 1056px: the column got narrower as the window got wider, at
+exactly the width an iPad in landscape or a browser at 125% zoom lands on. The
+gutter now waits for 80rem, which is where it and the 34em measure both fit, and
+`.page` is 59rem rather than 56rem so that at 80rem the measure comes out at 544px
+on the nose. The column is the same width at 768px and at 1920px.
+
+All three must move together. The rail sits in the gutter, the margin notes are
+positioned inside it, and `.tl` pulls itself out of it with a negative margin, so
+a breakpoint changed in one place and not the others puts the timeline off the
+left edge of the screen.
+
+Checked at 320, 375, 390, 414, 430, 768, 1024, 1152, 1280, 1440 and 1920: no
+horizontal overflow on the home page, the work index, a case study or the 404.
 
 ## Writing rules
 
