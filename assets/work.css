@@ -92,11 +92,6 @@ h1 {
 }
 .shot-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .shot.noimg img { display: none; }
-.shot em {
-  font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: 0.3px;
-  line-height: 1.3; color: var(--mute); overflow-wrap: anywhere;
-}
-.shot .cap { font-size: 11.5px; line-height: 1.4; color: var(--faint); }
 .plates { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
 
 .wip {

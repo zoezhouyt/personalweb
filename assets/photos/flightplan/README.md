@@ -19,9 +19,10 @@ plate renders as an empty block rather than a broken image.
 
 ## Photos still to add
 
-These sit inside a fold and are cropped **16:10**. Until a file exists, its slot
-prints the filename and the line below, so an unfilled flight plan is still a
-shot list. Export around 1200 x 750, JPEG, under ~300KB each.
+These sit inside a fold and are cropped **16:10**. An empty slot is a plain grey
+block: it used to print the filename and the line below inside the box, which was
+useful while shooting and read as unfinished scaffolding to everyone else, so the
+list now lives here instead. Export around 1200 x 750, JPEG, under ~300KB each.
 
 | File | What goes there |
 |---|---|

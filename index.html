@@ -386,8 +386,8 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
 .fold-body p { margin: 0 0 0.6rem; max-width: 34em; font-size: 13.5px; line-height: 1.7; color: var(--mute); }
 .fold-body p:last-child { margin-bottom: 0; }
 
-/* a photo slot. Until the file is dropped in, the plate shows the filename and
-   what belongs there, so an empty slot still says what to shoot. */
+/* a photo slot. Until the file is dropped in it is an empty block: the filename
+   and the shot note used to print inside it, which read as scaffolding. */
 .shot { display: block; position: relative; overflow: hidden; background: var(--sunken); border-radius: 2px; }
 .shot-t { aspect-ratio: 4 / 3; }
 .shot-x { aspect-ratio: 16 / 10; }
@@ -397,13 +397,6 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
 }
 .shot-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .shot.noimg img { display: none; }
-.shot em {
-  font-style: normal; font-family: var(--mono); font-size: 8px; letter-spacing: 0.3px;
-  line-height: 1.3; color: var(--mute); overflow-wrap: anywhere;
-}
-.shot .cap { font-size: 9.5px; line-height: 1.35; color: var(--faint); }
-.shot-x em { font-size: 10px; }
-.shot-x .cap { font-size: 11.5px; }
 /* a logo is a mark, not a photograph: no plate, no border, no ground of its own.
    The white backgrounds are cut out of the files themselves rather than hidden
    behind a card, so the mark sits on the page. */
@@ -537,8 +530,8 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <h5>The Nebius day</h5>
 <p>One day of several. 103 applicants, 63 selected, and all 63 came. Those are participation figures: they say who turned up, not what anyone learned.</p>
 <div class="plates">
-<span class="shot shot-x"><span class="shot-in"><em>noetic-teams.jpg</em><span class="cap">Teams building</span><img src="/assets/photos/flightplan/noetic-teams.jpg" alt="Teams building" loading="lazy" decoding="async"></span></span>
-<span class="shot shot-x"><span class="shot-in"><em>noetic-judging.jpg</em><span class="cap">A team presenting to judges</span><img src="/assets/photos/flightplan/noetic-judging.jpg" alt="A team presenting to judges" loading="lazy" decoding="async"></span></span>
+<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/noetic-teams.jpg" alt="Teams building" loading="lazy" decoding="async"></span></span>
+<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/noetic-judging.jpg" alt="A team presenting to judges" loading="lazy" decoding="async"></span></span>
 </div>
 </div>
 </details>
@@ -563,8 +556,8 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <h5>Where it stands</h5>
 <p>Adult friends have used it. I’m interviewing parents before any child does, so there is no child data and no claim that it works.</p>
 <div class="plates">
-<span class="shot shot-x"><span class="shot-in"><em>miku-predict.jpg</em><span class="cap">Prediction step</span><img src="/assets/photos/flightplan/miku-predict.jpg" alt="Prediction step" loading="lazy" decoding="async"></span></span>
-<span class="shot shot-x"><span class="shot-in"><em>miku-map.jpg</em><span class="cap">Calibration map shown back to the learner</span><img src="/assets/photos/flightplan/miku-map.jpg" alt="Calibration map shown back to the learner" loading="lazy" decoding="async"></span></span>
+<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/miku-predict.jpg" alt="Prediction step" loading="lazy" decoding="async"></span></span>
+<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/miku-map.jpg" alt="Calibration map shown back to the learner" loading="lazy" decoding="async"></span></span>
 </div>
 </div>
 </details>
@@ -594,7 +587,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <p>I reviewed digital-safety interventions and mapped which might suit young people in Mukuru.</p>
 <p>It made me rethink my first chatbot, which invited children to confide in an AI. An intervention can be coherent inside a framework and still miss how a community meets risk.</p>
 <div class="plates">
-<span class="shot shot-x"><span class="shot-in"><em>lse-notes.jpg</em><span class="cap">Review notes or a mapping table from the Mukuru work</span><img src="/assets/photos/flightplan/lse-notes.jpg" alt="Review notes or a mapping table from the Mukuru work" loading="lazy" decoding="async"></span></span>
+<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/lse-notes.jpg" alt="Review notes or a mapping table from the Mukuru work" loading="lazy" decoding="async"></span></span>
 </div>
 </div>
 </details>
@@ -637,7 +630,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <h5>How I tested it</h5>
 <p>With the students themselves. I rebuilt the parts they could not complete.</p>
 <div class="plates">
-<span class="shot shot-x"><span class="shot-in"><em>linksea-before-after.jpg</em><span class="cap">One screen before and after the rebuild</span><img src="/assets/photos/flightplan/linksea-before-after.jpg" alt="One screen before and after the rebuild" loading="lazy" decoding="async"></span></span>
+<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/linksea-before-after.jpg" alt="One screen before and after the rebuild" loading="lazy" decoding="async"></span></span>
 </div>
 </div>
 </details>
@@ -679,7 +672,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <h5>LSESU Entrepreneurs</h5>
 <p>A separate organisation, and March 2025 to April 2026 on its executive as secretary. I rebuilt recruitment, onboarding and cross-team planning, and membership grew 40%.</p>
 <div class="plates">
-<span class="shot shot-x"><span class="shot-in"><em>ases-bootcamp.jpg</em><span class="cap">A bootcamp session in London</span><img src="/assets/photos/flightplan/ases-bootcamp.jpg" alt="A bootcamp session in London" loading="lazy" decoding="async"></span></span>
+<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/ases-bootcamp.jpg" alt="A bootcamp session in London" loading="lazy" decoding="async"></span></span>
 </div>
 </div>
 </details>

@@ -37,13 +37,12 @@ function out(rel, text) {
 /* ---------- shared pieces ---------- */
 
 function plate(img, kind) {
-  // A slot renders its filename and description until the file exists, so an
-  // empty plate still says what belongs there.
-  const file = img.src.split("/").pop();
-  const cap = img.caption || img.alt;
+  // An empty slot is a plain block. It used to print the filename it wanted and
+  // a line about what belonged there, which was useful while shooting and reads
+  // as unfinished scaffolding to anyone else. The filenames live in
+  // assets/photos/flightplan/README.md instead.
   return (
     `<span class="shot shot-${kind}"><span class="shot-in">` +
-    `<em>${esc(file)}</em><span class="cap">${esc(cap)}</span>` +
     `<img src="${esc(img.src)}" alt="${esc(img.alt)}" loading="lazy" decoding="async">` +
     `</span></span>`
   );

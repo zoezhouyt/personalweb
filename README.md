@@ -338,9 +338,10 @@ the word under the TikTok note, and the LSESU wordmark. Each now has a `-dark.pn
 companion served from a `<picture>` on `prefers-color-scheme`, made by lightening only
 the low-saturation ink and leaving every coloured pixel alone, so TikTok keeps its note
 and LinkSea keeps its swoosh. A plate behind them would have been the easy answer and
-the wrong one. The 16:10 slots are still empty: each prints the filename it wants
-and a line saying what belongs there, so an unfilled flight plan is still a shot
-list. Both folders have a README naming every file.
+the wrong one. The 16:10 slots are still empty, and an empty one is a plain block. It used to
+print the filename it wanted and a line about what belonged there; that was useful
+while shooting and read as scaffolding to anybody else, so the list moved into
+`assets/photos/flightplan/README.md`. Both folders have a README naming every file.
 
 The fallback is the same in both cases: `index.html` listens for the image's
 `error` event and marks the plate, which hides the broken `img` and leaves the
