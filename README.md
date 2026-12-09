@@ -323,7 +323,12 @@ The pages used to live at `/case/miku` and `/case/nebius`. Those two URLs now 30
 Two sets, both safe to ship before the photos arrive.
 
 The sign-off ends on four 4:5 plates fed from `assets/photos/`. A plate with no
-file renders as an empty block, not a broken image.
+file renders as an empty block, not a broken image. The captions that sat under
+them were cut on 9 December 2026; git has them, and they described competitive
+dance, earlier training, curation and four languages.
+
+**Until the four photos exist, this section is a line and four empty rectangles.**
+Hiding `.strip` would leave the farewell on its own and read as deliberate.
 
 Every flight plan entry carries a 4:3 thumbnail, and a fold may hold one or two
 16:10 photos behind it, all from `assets/photos/flightplan/`. The thumbnails are the
