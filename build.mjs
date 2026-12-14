@@ -50,6 +50,29 @@ function plate(img, kind) {
 const plates = (images, kind = "x") =>
   !images || !images.length ? "" : `\n<div class="plates">\n${images.map((i) => plate(i, kind)).join("\n")}\n</div>`;
 
+// A horizontal strip of photographs, scrolled rather than cropped to a grid:
+// each frame keeps its own proportions at one shared height, so a portrait shot
+// simply sits narrower beside the landscape ones. The track is focusable and
+// labelled because a scrolling region a keyboard can reach has to be reachable
+// by keyboard, and width/height on every image keep the row from reflowing as
+// the files arrive.
+function reel(images, label) {
+  if (!images || !images.length) return "";
+  const frames = images
+    .map(
+      (i) =>
+        `  <li><img src="${esc(i.src)}" alt="${esc(i.alt)}"` +
+        (i.w && i.h ? ` width="${i.w}" height="${i.h}"` : "") +
+        ` loading="lazy" decoding="async"></li>`
+    )
+    .join("\n");
+  return (
+    `\n<div class="reel">\n` +
+    `<ul class="reel-track" tabindex="0" role="group" aria-label="${esc(label || "Photographs")}">\n` +
+    `${frames}\n</ul>\n</div>`
+  );
+}
+
 let studies = [];
 function labelFor(l) {
   const m = !l.external && /^\/work\/([a-z-]+)$/.exec(l.href);
@@ -67,7 +90,7 @@ function body(xp) {
   const hs = (xp.highlights || [])
     .map((h) => `<h5>${esc(h.heading)}</h5>\n${paras(h.body)}`)
     .join("\n");
-  return `${hs}${plates(xp.images)}`;
+  return `${hs}${plates(xp.images)}${reel(xp.reel, xp.reelLabel)}`;
 }
 
 // <details name> gives an accordion with no script; the fallback in index.html

@@ -30,10 +30,21 @@ list now lives here instead. Export around 1200 x 750, JPEG, under ~300KB each.
 | `miku-map.jpg` | Calibration map shown back to the learner |
 | `lse-notes.jpg` | Review notes or a mapping table from the Mukuru work |
 | `linksea-before-after.jpg` | One screen before and after the rebuild |
-| `noetic-teams.jpg` | Teams building |
-| `noetic-judging.jpg` | A team presenting to judges |
 | `ases-bootcamp.jpg` | A team presenting, or a session in London |
 
-Seven slots. The alt text already in the page is the description above, so a new
+Five slots. The alt text already in the page is the description above, so a new
 photo needs no code change unless it shows something different from what the
 description says.
+
+## Reel photos, already in place
+
+Noetic's two empty plates were replaced on 14 Dec 2026 by a scrolling strip of
+six photographs from the Nebius day and the Agent Developer Group London day:
+
+`noetic-nebius-demo.jpg` `noetic-nebius-build.jpg` `noetic-nebius-room.jpg`
+`noetic-seedance-talk.jpg` `noetic-seedance-room.jpg` `noetic-seedance-audience.jpg`
+
+These are **not** cropped. Every frame is 400px tall and as wide as its own
+proportions make it, which is why the portrait shot sits narrower in the row.
+To add one, drop a 400px-tall JPEG here and add it to the `reel` array on the
+Noetic entry in `content/experiences.json`, with its width, height and alt text.

@@ -223,23 +223,50 @@
           "body": "One day of several. 103 applicants, 63 selected, and all 63 came. Those are participation figures: they say who turned up, not what anyone learned."
         }
       ],
-      "images": [
-        {
-          "src": "/assets/photos/flightplan/noetic-teams.jpg",
-          "alt": "Teams building",
-          "caption": "Teams building"
-        },
-        {
-          "src": "/assets/photos/flightplan/noetic-judging.jpg",
-          "alt": "A team presenting to judges",
-          "caption": "A team presenting to judges"
-        }
-      ],
       "relatedWork": [
         "ases"
       ],
       "dates": "June 2026 – present",
-      "span": "Since June"
+      "span": "Since June",
+      "reel": [
+        {
+          "src": "/assets/photos/flightplan/noetic-nebius-demo.jpg",
+          "alt": "A team presenting their build to the room at the Noetic × Nebius day",
+          "w": 600,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/noetic-nebius-build.jpg",
+          "alt": "Participants working in teams, laptops open around a table, at the Noetic × Nebius day",
+          "w": 266,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/noetic-nebius-room.jpg",
+          "alt": "The room watching a demo at the Noetic × Nebius day",
+          "w": 600,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/noetic-seedance-talk.jpg",
+          "alt": "A speaker walking through a video workflow at the Noetic × Agent Developer Group London day",
+          "w": 604,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/noetic-seedance-room.jpg",
+          "alt": "Participants mid-build at the Noetic × Agent Developer Group London day",
+          "w": 604,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/noetic-seedance-audience.jpg",
+          "alt": "The room during a session at the Noetic × Agent Developer Group London day",
+          "w": 604,
+          "h": 400
+        }
+      ],
+      "reelLabel": "Photographs from Noetic build days"
     },
     {
       "id": "bytedance",

@@ -406,6 +406,28 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
 .plates { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.25rem; max-width: 34em; }
 @media (min-width: 52rem) { .plates { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
 
+/* a strip of photographs, scrolled sideways. One fixed height and a free width
+   per frame: nothing is cropped, and a portrait shot just takes less of the
+   row. The track is the scrolling box, so it is the thing that takes focus;
+   the clipped frame at the right edge is the only affordance it needs. */
+.reel { margin-top: 1.25rem; max-width: 34em; }
+.reel-track {
+  display: flex; gap: 0.5rem; margin: 0; padding: 0 0 0.6rem; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scrollbar-width: thin;
+  scrollbar-color: var(--dot-line) transparent;
+}
+.reel-track > li { flex: 0 0 auto; scroll-snap-align: start; }
+.reel-track img {
+  display: block; width: auto; height: 8.5rem; border-radius: 2px;
+  background: var(--sunken); object-fit: cover;
+}
+@media (min-width: 46rem) { .reel-track img { height: 10.5rem; } }
+.reel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.reel-track::-webkit-scrollbar { height: 6px; }
+.reel-track::-webkit-scrollbar-thumb { background: var(--dot-line); border-radius: 3px; }
+.reel-track::-webkit-scrollbar-track { background: transparent; }
+
 /* ---- sign-off ---- */
 .farewell {
   font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 300; letter-spacing: -0.03em;
@@ -524,9 +546,15 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <p>Tracks are split by experience, so first-timers aren’t scored against people who have already shipped. Judges reward teams that can explain why they chose a model, ahead of how finished the build looks.</p>
 <h5>The Nebius day</h5>
 <p>One day of several. 103 applicants, 63 selected, and all 63 came. Those are participation figures: they say who turned up, not what anyone learned.</p>
-<div class="plates">
-<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/noetic-teams.jpg" alt="Teams building" loading="lazy" decoding="async"></span></span>
-<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/noetic-judging.jpg" alt="A team presenting to judges" loading="lazy" decoding="async"></span></span>
+<div class="reel">
+<ul class="reel-track" tabindex="0" role="group" aria-label="Photographs from Noetic build days">
+  <li><img src="/assets/photos/flightplan/noetic-nebius-demo.jpg" alt="A team presenting their build to the room at the Noetic × Nebius day" width="600" height="400" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/photos/flightplan/noetic-nebius-build.jpg" alt="Participants working in teams, laptops open around a table, at the Noetic × Nebius day" width="266" height="400" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/photos/flightplan/noetic-nebius-room.jpg" alt="The room watching a demo at the Noetic × Nebius day" width="600" height="400" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/photos/flightplan/noetic-seedance-talk.jpg" alt="A speaker walking through a video workflow at the Noetic × Agent Developer Group London day" width="604" height="400" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/photos/flightplan/noetic-seedance-room.jpg" alt="Participants mid-build at the Noetic × Agent Developer Group London day" width="604" height="400" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/photos/flightplan/noetic-seedance-audience.jpg" alt="The room during a session at the Noetic × Agent Developer Group London day" width="604" height="400" loading="lazy" decoding="async"></li>
+</ul>
 </div>
 </div>
 </details>
