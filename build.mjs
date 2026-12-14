@@ -90,7 +90,7 @@ function body(xp) {
   const hs = (xp.highlights || [])
     .map((h) => `<h5>${esc(h.heading)}</h5>\n${paras(h.body)}`)
     .join("\n");
-  return `${hs}${plates(xp.images)}${reel(xp.reel, xp.reelLabel)}`;
+  return `${hs}${plates(xp.images)}`;
 }
 
 // <details name> gives an accordion with no script; the fallback in index.html
@@ -141,6 +141,10 @@ function row(xp) {
   // the category groups the work for the drawing; it is not printed on the entry
   parts.push(`<p class="xp-meta">${esc(xp.role)} &middot; ${esc(xp.dates || xp.year)}</p>`);
   parts.push(`<p class="xp-sum">${xp.summary}</p>`);
+  // photographs sit in the open, above the controls rather than behind one: a
+  // reader should see the work without being asked to expand anything first.
+  // The fold below still holds the writing.
+  parts.push(reel(xp.reel, xp.reelLabel));
   const rest = (xp.links || []).filter((l) => l !== site);
   if (rest.length) {
     parts.push(`<p class="xp-links">${rest.map(link).join("")}</p>`);
