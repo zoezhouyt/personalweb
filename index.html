@@ -207,7 +207,7 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
     padding-left: 0.9rem; border-left: 1px solid var(--rule);
     font-size: 12px; line-height: 1.75; color: var(--mute);
     opacity: 0; transform: translateY(3px); pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.18s ease;
+    transition: opacity 0.1s ease, transform 0.1s ease;
   }
   .sidenote.on .note { opacity: 1; transform: none; }
 }
@@ -836,37 +836,59 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
      nine pixels of superscript, and hunting for it is the opposite of what a
      footnote is for. Put the pointer anywhere on a line that carries one, or
      scroll such a line under the pointer, and its note appears in the gutter.
-     Only one is ever open. */
+
+     The band a line answers to is PAD taller than the line itself at each edge,
+     so approaching a line counts as reaching it. Where two of those bands
+     overlap, both notes open: that is the point of the slop, not a glitch, and
+     the second is pushed down the gutter far enough to clear the first. */
   (function () {
     var about = document.querySelector(".about");
     if (!about) return;
     var marks = [].slice.call(about.querySelectorAll(".sidenote"));
     if (!marks.length) return;
-    var open = null;
+    var shown = [];
     var wide = window.matchMedia("(min-width: 80rem)");
     var px = -1, py = -1, queued = false;
+    var PAD = 14;  // how far above and below a line still counts as touching it
+    var GAP = 10;  // clear space between two notes sharing the gutter
 
-    function place(sn) {
+    var noteOf = function (sn) { return sn.querySelector(".note"); };
+    var markOf = function (sn) { return sn.querySelector(".refmark"); };
+
+    /* Each note wants to sit level with its own mark. Taken in document order,
+       a note that would land on top of the one above it is pushed down instead,
+       so two open at once read as two notes rather than one smudge. */
+    function place(list) {
       if (!wide.matches) return;
-      var note = sn.querySelector(".note");
-      var mark = sn.querySelector(".refmark");
-      note.style.top = (mark.getBoundingClientRect().top -
-                        about.getBoundingClientRect().top - 2) + "px";
+      var top = about.getBoundingClientRect().top;
+      var floor = -Infinity;
+      list.forEach(function (sn) {
+        var note = noteOf(sn);
+        var y = markOf(sn).getBoundingClientRect().top - top - 2;
+        if (y < floor) y = floor;
+        note.style.top = y + "px";
+        floor = y + note.offsetHeight + GAP;
+      });
     }
-    function hide() {
-      if (!open) return;
-      open.classList.remove("on");
-      open.querySelector(".refmark").setAttribute("aria-expanded", "false");
-      open = null;
+    function same(a, b) {
+      return a.length === b.length && a.every(function (x, i) { return x === b[i]; });
     }
-    function show(sn) {
-      if (open === sn) return;
-      hide();
-      place(sn);
-      sn.classList.add("on");
-      sn.querySelector(".refmark").setAttribute("aria-expanded", "true");
-      open = sn;
+    function show(list) {
+      if (same(list, shown)) { place(list); return; }
+      shown.forEach(function (sn) {
+        if (list.indexOf(sn) === -1) {
+          sn.classList.remove("on");
+          markOf(sn).setAttribute("aria-expanded", "false");
+        }
+      });
+      shown = list;
+      list.forEach(function (sn) {
+        sn.classList.add("on");
+        markOf(sn).setAttribute("aria-expanded", "true");
+      });
+      place(list);
     }
+    function hide() { show([]); }
 
     /* The rect of the character immediately before the mark is the line box.
        The mark's own rect is raised and short, so it is the wrong shape to
@@ -891,14 +913,12 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
       if (!wide.matches || py < 0) return;
       var focused = document.activeElement;
       if (focused && focused.classList && focused.classList.contains("refmark")) return;
-      var best = null, bestDx = Infinity, i, box, dx;
+      var hits = [], i, box;
       for (i = 0; i < marks.length; i++) {
         box = lineOf(marks[i]);
-        if (py < box.top || py > box.bottom) continue;
-        dx = Math.abs(px - (box.left + box.width / 2));
-        if (dx < bestDx) { bestDx = dx; best = marks[i]; }
+        if (py >= box.top - PAD && py <= box.bottom + PAD) hits.push(marks[i]);
       }
-      if (best) show(best); else hide();
+      show(hits);
     }
     function queue() {
       if (queued) return;
@@ -906,6 +926,8 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
       requestAnimationFrame(check);
     }
 
+    /* only y decides: a line's note belongs to the whole width of that line, so
+       there is nothing to be gained by asking where along it the pointer is */
     about.addEventListener("mousemove", function (ev) {
       px = ev.clientX; py = ev.clientY;
       queue();
@@ -916,12 +938,12 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 
     marks.forEach(function (sn) {
       var mark = sn.querySelector(".refmark");
-      mark.addEventListener("focus", function () { show(sn); });
+      mark.addEventListener("focus", function () { show([sn]); });
       mark.addEventListener("blur", hide);
       /* a tap fires focus and then click. If click toggled, the note would open
          and shut in the same tap, so click only ever opens; tapping anywhere
          else closes. */
-      mark.addEventListener("click", function (ev) { ev.preventDefault(); show(sn); });
+      mark.addEventListener("click", function (ev) { ev.preventDefault(); show([sn]); });
     });
     document.addEventListener("click", function (ev) {
       if (!ev.target || !ev.target.closest || !ev.target.closest(".sidenote")) hide();
@@ -929,7 +951,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") hide();
     });
-    window.addEventListener("resize", function () { if (open) place(open); });
+    window.addEventListener("resize", function () { place(shown); });
   })();
 
   /* until a photo is dropped in, the plate falls back to its placeholder rather
