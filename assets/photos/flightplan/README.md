@@ -26,25 +26,41 @@ list now lives here instead. Export around 1200 x 750, JPEG, under ~300KB each.
 
 | File | What goes there |
 |---|---|
-| `miku-predict.jpg` | The prediction step |
-| `miku-map.jpg` | Calibration map shown back to the learner |
 | `lse-notes.jpg` | Review notes or a mapping table from the Mukuru work |
 | `linksea-before-after.jpg` | One screen before and after the rebuild |
 | `ases-bootcamp.jpg` | A team presenting, or a session in London |
 
-Five slots. The alt text already in the page is the description above, so a new
+Three slots. The alt text already in the page is the description above, so a new
 photo needs no code change unless it shows something different from what the
 description says.
 
-## Reel photos, already in place
+## Reel images, already in place
 
-Noetic's two empty plates were replaced on 14 Dec 2026 by a scrolling strip of
-six photographs from the Nebius day and the Agent Developer Group London day:
+Two entries carry a scrolling strip in place of the plates they used to have.
+Every frame in a reel is 400px tall and as wide as its own proportions make it,
+which is why a portrait frame sits narrower in the row. To add one, drop a
+400px-tall JPEG here and add it to that entry's `reel` array in
+`content/experiences.json`, with its width, height and alt text.
+
+**Noetic** — six photographs from the Nebius day and the Agent Developer Group
+London day, added 14 Dec 2026, replacing `noetic-teams.jpg` and
+`noetic-judging.jpg`:
 
 `noetic-nebius-demo.jpg` `noetic-nebius-build.jpg` `noetic-nebius-room.jpg`
 `noetic-seedance-talk.jpg` `noetic-seedance-room.jpg` `noetic-seedance-audience.jpg`
 
-These are **not** cropped. Every frame is 400px tall and as wide as its own
-proportions make it, which is why the portrait shot sits narrower in the row.
-To add one, drop a 400px-tall JPEG here and add it to the `reel` array on the
-Noetic entry in `content/experiences.json`, with its width, height and alt text.
+These are not cropped.
+
+**Miku** — six screens pulled from the demo video on mikulearnbyteach.com,
+added 14 Dec 2026, replacing `miku-predict.jpg` (the old empty slot, whose name
+the new frame reuses) and `miku-map.jpg`:
+
+`miku-what.jpg` `miku-teach.jpg` `miku-brain.jpg`
+`miku-predict.jpg` `miku-estimate.jpg` `miku-reflect.jpg`
+
+They follow the loop the site itself describes: what Miku is, teaching with the
+brain panel empty, the same lesson once it has filled, the per-question
+prediction, the overall out-of-ten estimate, and the results held against those
+predictions. The four that sat in a narrow column were cropped to it, so the
+interface is as large in the frame as it can be. Re-cut them from a newer demo
+by grabbing frames at 2s, 7s, 33s, 50s, 60s and 64s.

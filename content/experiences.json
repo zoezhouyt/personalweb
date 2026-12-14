@@ -88,23 +88,50 @@
           "body": "Adult friends have used it. I’m interviewing parents before any child does, so there is no child data and no claim that it works."
         }
       ],
-      "images": [
-        {
-          "src": "/assets/photos/flightplan/miku-predict.jpg",
-          "alt": "Prediction step",
-          "caption": "Prediction step"
-        },
-        {
-          "src": "/assets/photos/flightplan/miku-map.jpg",
-          "alt": "Calibration map shown back to the learner",
-          "caption": "Calibration map shown back to the learner"
-        }
-      ],
       "relatedWork": [
         "lse"
       ],
       "dates": "March 2026 – present",
-      "span": "Since March"
+      "span": "Since March",
+      "reel": [
+        {
+          "src": "/assets/photos/flightplan/miku-what.jpg",
+          "alt": "Miku's opening screen: a learn-by-teaching platform where you teach Miku what you know, quiz her, and find the gaps in your own understanding through hers",
+          "w": 332,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/miku-teach.jpg",
+          "alt": "The teaching screen on “Why do we have seasons?”, with Miku's brain panel still empty",
+          "w": 640,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/miku-brain.jpg",
+          "alt": "The same lesson later: Miku's brain panel filled with the relations drawn out of what the learner taught her",
+          "w": 640,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/miku-predict.jpg",
+          "alt": "Before the quiz, the learner predicts each question: will Miku get it, or miss it?",
+          "w": 480,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/miku-estimate.jpg",
+          "alt": "The learner's overall estimate of how many out of ten Miku will get",
+          "w": 480,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/miku-reflect.jpg",
+          "alt": "Quiz results: Miku's answer, how it was graded, and the learner's prediction held up against it",
+          "w": 400,
+          "h": 400
+        }
+      ],
+      "reelLabel": "Screens from the Miku demo"
     },
     {
       "id": "lse",
