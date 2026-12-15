@@ -72,6 +72,13 @@
   --rule: #e3e2e0;
   --sunken: #f1f0ee;
   --accent: #8e2436;
+  /* The two outside marks the page wears. Each is the brand's own colour where
+     that colour clears 4.5:1 against the ground, and a deepened or lifted
+     version of it where it does not: at ten pixels these are small text, and
+     Substack's #ff6719 manages only 2.8:1 on this paper. Light takes a deeper
+     orange, dark takes the brand one. The same split the accent already makes. */
+  --linkedin: #0a66c2;
+  --substack: #c2410c;
   --dot-line: #c3c1c1;
   --dot-fill: #b4b2b2;
 
@@ -97,6 +104,7 @@
     --paper: #191817; --ink: #f1eee9; --title: #ddd9d3; --text: #b4afa8;
     --mute: #969087; --faint: #8b857d; --rule: #2f2d2b; --sunken: #211f1e;
     --accent: #d4687c; --dot-line: #4a4642; --dot-fill: #5c5853;
+    --linkedin: #70b5f9; --substack: #ff6719;
     color-scheme: dark;
   }
 }
@@ -186,15 +194,25 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
   font-family: var(--ui); font-size: 10px; font-weight: 600; letter-spacing: 0.72px; text-transform: uppercase;
   color: var(--faint); margin: 0;
 }
+/* what she studies and what she builds are two facts, not one sentence with a
+   dot in it: a line each, so neither has to be read past to reach the other */
+.masthead .role span { display: block; line-height: 1.7; }
+/* a little air between them, because on a narrow screen the first fact wraps
+   to two lines and the two would otherwise read as one block of four */
+.masthead .role span + span { margin-top: 0.3rem; }
 /* two places to read more of her, set directly under what she is rather than
    left to the rail, which a reader on a narrow screen scrolls straight past */
-.masthead .quick { margin: 0.55rem 0 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; }
+.masthead .quick { margin: 0.75rem 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; }
 .masthead .quick a {
   font-family: var(--ui); font-size: 10px; font-weight: 600; letter-spacing: 0.72px;
-  text-transform: uppercase; color: var(--mute); line-height: 1.9;
+  text-transform: uppercase; line-height: 1.9;
 }
-.masthead .quick a::after { content: " \2197"; color: var(--accent); }
-.masthead .quick a:hover { color: var(--accent); }
+/* the arrow takes the link's own colour rather than the page accent, which
+   would put a third colour in a row that already carries two */
+.masthead .quick a::after { content: " \2197"; }
+.masthead .quick a:hover { text-decoration: underline; }
+.masthead .quick .li { color: var(--linkedin); }
+.masthead .quick .ss { color: var(--substack); }
 
 /* kept for when a line goes back under the name */
 .masthead .sub { margin: 0.9rem 0 0; }
@@ -553,10 +571,10 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
     <img class="me" src="assets/photos/zoe.jpg" alt="Zoe Zhou" width="480" height="600" fetchpriority="high" decoding="async">
     <div>
       <h1>Zoe Zhou</h1>
-      <p class="role">BSc Psychological and Behavioural Science, LSE &middot; Co-founder, Noetic</p>
+      <p class="role"><span>BSc Psychological and Behavioural Science, LSE</span><span>Co-founder, Noetic</span></p>
       <p class="quick">
-        <a href="https://www.linkedin.com/in/zoezhouyt912/" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://zoezhouyt.substack.com" rel="noopener noreferrer">Substack</a>
+        <a class="li" href="https://www.linkedin.com/in/zoezhouyt912/" rel="noopener noreferrer">LinkedIn</a>
+        <a class="ss" href="https://zoezhouyt.substack.com" rel="noopener noreferrer">Substack</a>
       </p>
     </div>
   </header>
