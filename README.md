@@ -218,9 +218,9 @@ The two outside links no longer wear their brands' colours. They are `--s4` and
 
 | Token | Value | What it is |
 |---|---|---|
-| `--paper` | `#f3eee5` | the plaster wall; the page ground |
-| `--sunken` | `#e7dfd1` | travertine; photo plates and anything recessed |
-| `--rule` | `#ddd2c0` | a hairline cut in the same stone |
+| `--paper` | `#faf7f1` | the plaster wall; the page ground |
+| `--sunken` | `#eee8dc` | travertine; photo plates and anything recessed |
+| `--rule` | `#e4dbc9` | a hairline cut in the same stone |
 | `--ink` | `#241c16` | espresso; her name and the headings |
 | `--title` | `#3b2f25` | |
 | `--text` | `#4c4036` | walnut; dark enough to read at length |
@@ -233,7 +233,7 @@ The two outside links no longer wear their brands' colours. They are `--s4` and
 | `--linkedin` / `--substack` | `--s4` / `--s5` | the two outside links |
 
 Every text token clears 4.5:1 against the paper, which the ten-pixel labels
-need; the lowest on the page is `--faint` at 4.99. Check it after any
+need; the lowest on the page is `--faint` at 5.40. Check it after any
 change rather than trusting the eye — warm colours of similar lightness look
 further apart than they measure.
 

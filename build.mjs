@@ -209,7 +209,7 @@ function casePage(cs) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(cs.title)} &middot; Zoe Zhou</title>
 <meta name="description" content="${esc(cs.description)}">
-${indexable ? "" : '<meta name="robots" content="noindex">\n'}<meta name="theme-color" content="#f3eee5">
+${indexable ? "" : '<meta name="robots" content="noindex">\n'}<meta name="theme-color" content="#faf7f1">
 <link rel="icon" href="/favicon.svg">
 <link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}">
@@ -287,7 +287,7 @@ function workIndex(list) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work &middot; Zoe Zhou</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#f3eee5">
+<meta name="theme-color" content="#faf7f1">
 <link rel="icon" href="/favicon.svg">
 <link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}">
