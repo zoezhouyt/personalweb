@@ -13,15 +13,16 @@
    its styles inline because it is the page that has to paint in one request.
    If a colour changes, change it in both. */
 :root {
-  --paper: #fbfbfa;
-  --ink: #060606;
-  --title: #313030;
-  --text: #434445;
-  --mute: #6f6d6b;
-  --faint: #6f6d6b;
-  --rule: #e3e2e0;
-  --sunken: #f1f0ee;
-  --accent: #8e2436;
+  /* Plaster, walnut, espresso. Mirrors index.html: change one, change both. */
+  --paper: #f3eee5;
+  --sunken: #e7dfd1;
+  --rule: #ddd2c0;
+  --ink: #241c16;
+  --title: #3b2f25;
+  --text: #4c4036;
+  --mute: #6b5c4d;
+  --faint: #736353;
+  --accent: #8a4a32;
 
   --sans: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
@@ -29,14 +30,6 @@
   --ui: "Archivo", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #191817; --ink: #f1eee9; --title: #ddd9d3; --text: #b4afa8;
-    --mute: #969087; --faint: #8b857d; --rule: #2f2d2b; --sunken: #211f1e;
-    --accent: #d4687c;
-    color-scheme: dark;
-  }
 }
 * { box-sizing: border-box; }
 body {

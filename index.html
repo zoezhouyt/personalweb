@@ -7,9 +7,8 @@
 <meta name="format-detection" content="telephone=no,address=no,date=no">
 <title>Zoe Zhou</title>
 <meta name="description" content="Zoe Zhou. Psychological and Behavioural Science at LSE. Research on metacognition and calibration, and the learning tools built on it.">
-<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191817" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbfbfa'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,monospace' font-size='15' font-weight='500' text-anchor='middle' fill='%238e2436'%3EZ%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f3eee5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3eee5'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,monospace' font-size='15' font-weight='500' text-anchor='middle' fill='%238a4a32'%3EZ%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://zoezhouyt.com/">
 <meta property="og:url" content="https://zoezhouyt.com/">
@@ -63,24 +62,29 @@
 }
 /* Layout: fixed identity rail far left, one 40rem measure, a dot rail with the year in its margin. */
 :root {
-  --paper: #fbfbfa;
-  --ink: #060606;
-  --title: #313030;
-  --text: #434445;
-  --mute: #6f6d6b;
-  --faint: #6f6d6b;
-  --rule: #e3e2e0;
-  --sunken: #f1f0ee;
-  --accent: #8e2436;
+  /* Plaster, walnut, espresso: one warm family, no greys and no second theme.
+     Every value is drawn from the same reference interiors — a lime-plaster
+     wall, travertine, chestnut joinery, a terracotta hearth — so the page
+     reads as one material rather than as ink on white. Each text token clears
+     4.5:1 on the paper, which the ten-pixel labels need. */
+  --paper: #f3eee5;    /* plaster wall */
+  --sunken: #e7dfd1;   /* travertine: plates, image grounds, anything recessed */
+  --rule: #ddd2c0;     /* a hairline in the same stone, never a grey line */
+  --ink: #241c16;      /* espresso, for headings and her name */
+  --title: #3b2f25;
+  --text: #4c4036;     /* walnut, dark enough to read at length */
+  --mute: #6b5c4d;
+  --faint: #736353;
+  --accent: #8a4a32;   /* the hearth: terracotta, warm where the old red was cold */
   /* The two outside marks the page wears. Each is the brand's own colour where
-     that colour clears 4.5:1 against the ground, and a deepened or lifted
-     version of it where it does not: at ten pixels these are small text, and
-     Substack's #ff6719 manages only 2.8:1 on this paper. Light takes a deeper
-     orange, dark takes the brand one. The same split the accent already makes. */
+     that colour clears 4.5:1 against the plaster, and a deepened version where
+     it does not: at ten pixels these are small text, and Substack's #ff6719
+     manages 2.6:1 on this ground, so it is taken down to a burnt orange that
+     still reads as theirs. */
   --linkedin: #0a66c2;
-  --substack: #c2410c;
-  --dot-line: #c3c1c1;
-  --dot-fill: #b4b2b2;
+  --substack: #ab3a0b;
+  --dot-line: #c3b6a2;
+  --dot-fill: #b4a692;
 
   --sans: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
@@ -98,15 +102,6 @@
   color-scheme: light;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #191817; --ink: #f1eee9; --title: #ddd9d3; --text: #b4afa8;
-    --mute: #969087; --faint: #8b857d; --rule: #2f2d2b; --sunken: #211f1e;
-    --accent: #d4687c; --dot-line: #4a4642; --dot-fill: #5c5853;
-    --linkedin: #70b5f9; --substack: #ff6719;
-    color-scheme: dark;
-  }
 }
 * { box-sizing: border-box; }
 body {
@@ -376,7 +371,6 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
 /* Every mark gets the same box and is fitted inside it, flush left. The files
    are keyed and trimmed to their own ink, so a logo that shipped with half an
    inch of white around it is not quietly smaller than the rest. */
-.markwrap { display: block; }
 .mark {
   display: block; width: 5rem; height: 1.75rem;
   object-fit: contain; object-position: left center; margin: 0 0 0.9rem;
@@ -710,7 +704,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <article class="xp" id="experience-bytedance" data-category="work" data-span="June – August">
 <span class="tl-dot" aria-hidden="true"></span>
 <div class="xp-grid">
-<picture class="markwrap"><source srcset="/assets/photos/flightplan/bytedance-thumb-dark.png" media="(prefers-color-scheme: dark)"><img class="mark" src="/assets/photos/flightplan/bytedance-thumb.png" alt="TikTok logo" loading="lazy" decoding="async"></picture>
+<img class="mark" src="/assets/photos/flightplan/bytedance-thumb.png" alt="TikTok logo" loading="lazy" decoding="async">
 <h4>ByteDance</h4>
 <p class="xp-meta">AI &amp; automation summer project intern &middot; June – August 2026</p>
 <p class="xp-sum">Built LLM automation for policy-enforcement messaging across TikTok Shop.</p>
@@ -730,7 +724,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <article class="xp" id="experience-linksea" data-category="work" data-span="March – May">
 <span class="tl-dot" aria-hidden="true"></span>
 <div class="xp-grid">
-<picture class="markwrap"><source srcset="/assets/photos/flightplan/linksea-thumb-dark.png" media="(prefers-color-scheme: dark)"><img class="mark" src="/assets/photos/flightplan/linksea-thumb.png" alt="LinkSea logo" loading="lazy" decoding="async"></picture>
+<img class="mark" src="/assets/photos/flightplan/linksea-thumb.png" alt="LinkSea logo" loading="lazy" decoding="async">
 <h4>LinkSea</h4>
 <p class="xp-meta">UI/UX designer &middot; March – May 2026</p>
 <p class="xp-sum">Rebuilt the student interface of a school platform used every day at a middle school in Hong Kong.</p>
@@ -811,7 +805,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <article class="xp" id="experience-women-in-entrepreneurship" data-category="leadership" data-span="November">
 <span class="tl-dot" aria-hidden="true"></span>
 <div class="xp-grid">
-<picture class="markwrap"><source srcset="/assets/photos/flightplan/wie-thumb-dark.png" media="(prefers-color-scheme: dark)"><img class="mark" src="/assets/photos/flightplan/wie-thumb.png" alt="LSESU Entrepreneurs logo" loading="lazy" decoding="async"></picture>
+<img class="mark" src="/assets/photos/flightplan/wie-thumb.png" alt="LSESU Entrepreneurs logo" loading="lazy" decoding="async">
 <h4>Women in Entrepreneurship</h4>
 <p class="xp-meta">Event project director, LSESU Entrepreneurs &middot; November 2024</p>
 <p class="xp-sum">Directed the events programme for Women in Entrepreneurship.</p>
@@ -1312,11 +1306,11 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
   }
 
   var ctx = canvas.getContext("2d"), W = 1, H = 1, DPR = 1;
-  var ruleCol = "#6f6d6b", accentCol = "#8e2436";
+  var ruleCol = "#736353", accentCol = "#8a4a32";
   function readTokens() {
     var cs = getComputedStyle(document.documentElement);
-    ruleCol = (cs.getPropertyValue("--faint") || "#6f6d6b").trim();
-    accentCol = (cs.getPropertyValue("--accent") || "#8e2436").trim();
+    ruleCol = (cs.getPropertyValue("--faint") || "#736353").trim();
+    accentCol = (cs.getPropertyValue("--accent") || "#8a4a32").trim();
   }
   function resize() {
     var r = canvas.getBoundingClientRect();
@@ -1411,7 +1405,6 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
   yaw = tYaw; pitch = tPitch;
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   else window.addEventListener("resize", resize);
-  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readTokens); } catch (e) {}
   requestAnimationFrame(frame);
 })();
 </script>

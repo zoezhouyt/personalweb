@@ -116,17 +116,13 @@ function row(xp) {
   parts.push(`<span class="tl-dot" aria-hidden="true"></span>`);
   parts.push(`<div class="xp-grid">`);
   if (xp.thumbnail) {
-    // a mark drawn in black ink needs a light-ink copy, or it vanishes on the
-    // dark page. The coloured parts of it are the same file in both.
-    const img =
-      `<img class="mark" src="${esc(xp.thumbnail.src)}" alt="${esc(xp.thumbnail.alt)}"` +
-      ` loading="lazy" decoding="async">`;
+    // The light-ink copies these marks used to carry were for the dark page,
+    // which no longer exists: the site is one warm scheme now, so every mark is
+    // its own single file. A `dark` key in the JSON is ignored, and the three
+    // *-thumb-dark.png files are kept but unused.
     parts.push(
-      xp.thumbnail.dark
-        ? `<picture class="markwrap">` +
-          `<source srcset="${esc(xp.thumbnail.dark)}" media="(prefers-color-scheme: dark)">` +
-          `${img}</picture>`
-        : img
+      `<img class="mark" src="${esc(xp.thumbnail.src)}" alt="${esc(xp.thumbnail.alt)}"` +
+      ` loading="lazy" decoding="async">`
     );
   }
   // where there is a live site, the name is the way to it: a title a reader
@@ -213,8 +209,7 @@ function casePage(cs) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(cs.title)} &middot; Zoe Zhou</title>
 <meta name="description" content="${esc(cs.description)}">
-${indexable ? "" : '<meta name="robots" content="noindex">\n'}<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191817" media="(prefers-color-scheme: dark)">
+${indexable ? "" : '<meta name="robots" content="noindex">\n'}<meta name="theme-color" content="#f3eee5">
 <link rel="icon" href="/favicon.svg">
 <link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}">
@@ -292,8 +287,7 @@ function workIndex(list) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work &middot; Zoe Zhou</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191817" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3eee5">
 <link rel="icon" href="/favicon.svg">
 <link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}">

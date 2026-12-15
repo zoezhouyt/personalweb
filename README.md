@@ -172,6 +172,47 @@ The drawing itself is unchanged: a metaball field for the cerebrum and the cereb
 bisection out to the implied surface, and fibres that walk it following the contours of a
 gyral noise function. The seed is fixed, so the same brain is drawn every time.
 
+## Colour
+
+One scheme. There is no dark mode and no `prefers-color-scheme` anywhere in the
+site: a second palette was two sets of values to keep honest and the warm one
+does not have a convincing dark twin.
+
+The family is **plaster, walnut and espresso** — a tonal earth palette with no
+greys in it at all. Every value is pulled from the same kind of room: a
+lime-plaster wall, a travertine slab, chestnut joinery, a terracotta hearth.
+What makes it hold together is that the neutrals are not neutral. The paper is
+a warm bone rather than white, the hairlines are stone rather than grey, and
+the body text is a dark walnut rather than black, so nothing on the page is
+cooler than anything else.
+
+| Token | Value | What it is |
+|---|---|---|
+| `--paper` | `#f3eee5` | the plaster wall; the page ground |
+| `--sunken` | `#e7dfd1` | travertine; photo plates and anything recessed |
+| `--rule` | `#ddd2c0` | a hairline cut in the same stone |
+| `--ink` | `#241c16` | espresso; her name and the headings |
+| `--title` | `#3b2f25` | |
+| `--text` | `#4c4036` | walnut; dark enough to read at length |
+| `--mute` | `#6b5c4d` | second-rank prose, the big year |
+| `--faint` | `#736353` | labels and dates |
+| `--accent` | `#8a4a32` | the hearth: terracotta, warm where the old red was cold |
+| `--dot-line` / `--dot-fill` | `#c3b6a2` / `#b4a692` | the rail's dots |
+| `--linkedin` / `--substack` | `#0a66c2` / `#ab3a0b` | the two outside marks |
+
+Every text token clears 4.5:1 against the paper, which the ten-pixel labels
+need; the lowest on the page is LinkedIn blue at 4.92. Check it after any
+change rather than trusting the eye — warm colours of similar lightness look
+further apart than they measure.
+
+The tokens live twice: inline in `index.html`, which has to paint in one
+request, and in `assets/work.css` for everything under `/work`. Change one,
+change the other. The brain canvas reads `--faint` and `--accent` off the
+computed style at load, so it follows without being told.
+
+Three `*-thumb-dark.png` files are still in `assets/photos/flightplan` and are
+no longer referenced; a `thumbnail.dark` key in `experiences.json` is ignored.
+
 ## Widths
 
 Three layouts, and the reading column is 34em in all of them.
