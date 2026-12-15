@@ -223,6 +223,7 @@ ${indexable ? "" : '<meta name="robots" content="noindex">\n'}<meta name="theme-
 <meta property="og:title" content="${esc(cs.title)} &middot; Zoe Zhou">
 <meta property="og:description" content="${esc(cs.description)}">
 <meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/work.css">
 </head>
 <body>
@@ -301,6 +302,7 @@ function workIndex(list) {
 <meta property="og:title" content="Work &middot; Zoe Zhou">
 <meta property="og:description" content="${esc(desc)}">
 <meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/work.css">
 </head>
 <body>
