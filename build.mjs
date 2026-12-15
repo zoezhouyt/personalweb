@@ -228,7 +228,7 @@ ${indexable ? "" : '<meta name="robots" content="noindex">\n'}<meta name="theme-
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="/#experience-${esc(cs.experienceId)}">&larr; Flight plan</a>
+  <a class="back" href="/#experience-${esc(cs.experienceId)}">&larr; The route so far</a>
 
   <header class="hero">
     <p class="kicker">${esc(cs.kicker)} &middot; ${cs.year}</p>
@@ -254,7 +254,7 @@ ${
       : ""
   }
   <footer class="end">
-    <a href="/#flight-plan">Back to the flight plan</a>
+    <a href="/#flight-plan">Back to the route</a>
     <a href="https://calendly.com/zoezhou0912/call-with-zoe" rel="noopener noreferrer">Book a call</a>
     <a href="/#contact">Contact</a>
     <a href="https://www.linkedin.com/in/zoezhouyt912/" rel="noopener noreferrer">LinkedIn</a>
@@ -314,7 +314,7 @@ function workIndex(list) {
     <h1>Four things I built, and what each one does not yet prove.</h1>
     <p class="sub">None of these ships as a demo you can click through today, so each is
     written up instead: the problem, the decision, what exists, and the evidence with its
-    limits named. They sit on the flight plan too, in date order.</p>
+    limits named. They sit on the route too, in date order.</p>
   </header>
 
   <ul class="worklist">
@@ -322,7 +322,7 @@ ${rows}
   </ul>
 
   <footer class="end">
-    <a href="/#flight-plan">Flight plan</a>
+    <a href="/#flight-plan">The route so far</a>
     <a href="https://calendly.com/zoezhou0912/call-with-zoe" rel="noopener noreferrer">Book a call</a>
     <a href="/#contact">Contact</a>
     <a href="https://www.linkedin.com/in/zoezhouyt912/" rel="noopener noreferrer">LinkedIn</a>
