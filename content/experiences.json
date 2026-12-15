@@ -358,13 +358,39 @@
           "body": "A separate organisation, and March 2025 to April 2026 on its executive as secretary. I rebuilt recruitment, onboarding and cross-team planning, and membership grew 40%."
         }
       ],
-      "images": [
+      "reel": [
         {
-          "src": "/assets/photos/flightplan/ases-bootcamp.jpg",
-          "alt": "A bootcamp session in London",
-          "caption": "A bootcamp session in London"
+          "src": "/assets/photos/flightplan/ases-summit-hall.jpg",
+          "alt": "Fellows in a lecture hall during a session at the ASES Summit",
+          "w": 600,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/ases-summit-talk.jpg",
+          "alt": "Close quarters during a session at the ASES Summit at Stanford",
+          "w": 338,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/ases-summit-table.jpg",
+          "alt": "Delegates working over laptops in a Stanford dining hall",
+          "w": 600,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/ases-summit-latenight.jpg",
+          "alt": "A late working session around a dining-hall table, ASES Summit hoodies and open laptops",
+          "w": 597,
+          "h": 400
+        },
+        {
+          "src": "/assets/photos/flightplan/ases-summit-quad.jpg",
+          "alt": "ASES Summit delegates on the lawn in front of the Stanford quad",
+          "w": 597,
+          "h": 400
         }
       ],
+      "reelLabel": "Photographs from the ASES Summit at Stanford",
       "dates": "January 2025 – June 2026",
       "editorTodo": "Site and CV disagree: the CV says 'President of ASES London' in the role line and 'Appointed Director' in the bullet. Zoe confirmed Co-director on 23 Nov 2026 — update the CV to match.",
       "span": "From January"

@@ -28,15 +28,19 @@ list now lives here instead. Export around 1200 x 750, JPEG, under ~300KB each.
 |---|---|
 | `lse-notes.jpg` | Review notes or a mapping table from the Mukuru work |
 | `linksea-before-after.jpg` | One screen before and after the rebuild |
-| `ases-bootcamp.jpg` | A team presenting, or a session in London |
 
-Three slots. The alt text already in the page is the description above, so a new
+Two slots. The alt text already in the page is the description above, so a new
 photo needs no code change unless it shows something different from what the
 description says.
 
+`ases-bootcamp.jpg` was a third slot, for a session in London. It never had a
+file, so it was shipping as a broken image, and the entry now carries a reel
+instead. A London bootcamp photograph is still worth having: add it as another
+frame in that reel rather than restoring the plate.
+
 ## Reel images, already in place
 
-Two entries carry a scrolling strip in place of the plates they used to have.
+Three entries carry a scrolling strip in place of the plates they used to have.
 Every frame in a reel is 400px tall and as wide as its own proportions make it,
 which is why a portrait frame sits narrower in the row. To add one, drop a
 400px-tall JPEG here and add it to that entry's `reel` array in
@@ -64,3 +68,15 @@ prediction, the overall out-of-ten estimate, and the results held against those
 predictions. The four that sat in a narrow column were cropped to it, so the
 interface is as large in the frame as it can be. Re-cut them from a newer demo
 by grabbing frames at 2s, 7s, 33s, 50s, 60s and 64s.
+
+**ASES London** — five photographs from the ASES Summit at Stanford, added
+15 Dec 2026, replacing the `ases-bootcamp.jpg` plate:
+
+`ases-summit-hall.jpg` `ases-summit-talk.jpg` `ases-summit-table.jpg`
+`ases-summit-latenight.jpg` `ases-summit-quad.jpg`
+
+They run as a day does: a session in the hall, a face in the room, work over
+laptops in the dining hall, the same table late at night, and the group on the
+lawn. Only `ases-summit-talk.jpg` is cropped, to cut the out-of-focus heads
+framing the subject; the rest are whole. The late-night frame came from a TIFF,
+so the original is far larger than anything here.

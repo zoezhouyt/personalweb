@@ -65,6 +65,9 @@
   --sans: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
   --measure: 40rem;
+  /* a decelerating curve: quick off the mark, slow to settle, which is what
+     reads as smooth rather than merely slow */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   color-scheme: light;
   padding-top: env(safe-area-inset-top, 0px);
@@ -206,12 +209,25 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
     display: block; position: absolute; left: 0; top: 0; width: 18.5rem; margin: 0;
     padding-left: 0.9rem; border-left: 1px solid var(--rule);
     font-size: 12px; line-height: 1.75; color: var(--mute);
-    opacity: 0; transform: translateY(3px); pointer-events: none;
-    transition: opacity 0.1s ease, transform 0.1s ease;
+    opacity: 0; transform: translateY(4px); pointer-events: none;
+    /* Unhurried on the way in and out. A note still *answers* instantly: the
+       band in the script decides when, so a gentler curve costs nothing in
+       responsiveness and stops the gutter from blinking as the eye travels. */
+    transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
   }
-  .sidenote.on .note { opacity: 1; transform: none; }
+  /* top is animated only while a note is already out, so one being pushed down
+     to make room for the note above it slides rather than jumps. A note that is
+     arriving gets positioned before it is switched on, so it fades in where it
+     belongs instead of travelling there from wherever it last sat. */
+  .sidenote.on .note {
+    opacity: 1; transform: none;
+    transition: opacity 0.26s var(--ease), transform 0.26s var(--ease),
+                top 0.3s var(--ease);
+  }
 }
-@media (prefers-reduced-motion: reduce) { .note { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .note, .sidenote.on .note { transition: none; }
+}
 
 /* ---- the rail: a big sticky year, a cursor that travels, the brain riding beside it ---- */
 .tl { position: relative; }
@@ -701,6 +717,15 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <p class="xp-meta">Co-director, Affiliated Stanford Entrepreneurial Students &middot; January 2025 – June 2026</p>
 <p class="xp-sum">Brought Stanford’s building culture to students in London.</p>
 
+<div class="reel">
+<ul class="reel-track" tabindex="0" role="group" aria-label="Photographs from the ASES Summit at Stanford">
+  <li><img src="/assets/photos/flightplan/ases-summit-hall.jpg" alt="Fellows in a lecture hall during a session at the ASES Summit" width="600" height="400" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/photos/flightplan/ases-summit-talk.jpg" alt="Close quarters during a session at the ASES Summit at Stanford" width="338" height="400" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/photos/flightplan/ases-summit-table.jpg" alt="Delegates working over laptops in a Stanford dining hall" width="600" height="400" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/photos/flightplan/ases-summit-latenight.jpg" alt="A late working session around a dining-hall table, ASES Summit hoodies and open laptops" width="597" height="400" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/photos/flightplan/ases-summit-quad.jpg" alt="ASES Summit delegates on the lawn in front of the Stanford quad" width="597" height="400" loading="lazy" decoding="async"></li>
+</ul>
+</div>
 <p class="xp-links"><a class="cta" href="/work/ases-bootcamp">Case study in progress</a></p>
 <details class="fold plain" name="flight-plan" id="more-ases">
 <summary><span class="xp-toggle"></span></summary>
@@ -711,9 +736,6 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 <p>I designed a ten-week programme for around 70 selected fellows and secured £5k of sponsorship.</p>
 <h5>LSESU Entrepreneurs</h5>
 <p>A separate organisation, and March 2025 to April 2026 on its executive as secretary. I rebuilt recruitment, onboarding and cross-team planning, and membership grew 40%.</p>
-<div class="plates">
-<span class="shot shot-x"><span class="shot-in"><img src="/assets/photos/flightplan/ases-bootcamp.jpg" alt="A bootcamp session in London" loading="lazy" decoding="async"></span></span>
-</div>
 </div>
 </details>
 </div>
@@ -774,8 +796,13 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
   <section id="now" class="now">
     <p class="bigtime"><span id="now-stamp">&nbsp;</span></p>
     <p class="now-note">Local time in <b id="now-home">London</b>. <a href="https://calendly.com/zoezhou0912/call-with-zoe" rel="noopener noreferrer">Book a call</a> and I will work to your hours.</p>
-    <!-- Move data-home to another zone below and the page follows you. -->
-    <ul class="clocks" data-home="Europe/London">
+    <!-- Move data-home to another zone below and the page follows you. For a
+         stay with an end to it, data-home-until is the last date she is there,
+         read in that zone, and data-home-after is where she goes back to: the
+         page moves her home by itself the next morning, so an out-of-date
+         clock cannot be left standing. Delete both to stay put. -->
+    <ul class="clocks" data-home="Asia/Shanghai"
+        data-home-until="2027-01-10" data-home-after="Europe/London">
       <li data-tz="Europe/London" data-city="London">
         <span class="top"><b>London</b><span class="hr">&nbsp;</span></span>
         <span class="co">51.5074&deg; N, 0.1278&deg; W</span>
@@ -813,6 +840,17 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
   var stamp = document.getElementById("now-stamp");
   var homeName = document.getElementById("now-home");
   var home = list && list.getAttribute("data-home");
+
+  /* The stay's end date, if it has one. Today is read in the zone she is in,
+     so the switch happens at her midnight rather than the reader's. */
+  if (list && list.getAttribute("data-home-until") && list.getAttribute("data-home-after")) {
+    try {
+      var day = new Intl.DateTimeFormat("en-CA", {
+        timeZone: home, year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+      if (day > list.getAttribute("data-home-until")) home = list.getAttribute("data-home-after");
+    } catch (e) {}
+  }
 
   if (rows.length) {
     rows.forEach(function (li) {
@@ -892,13 +930,36 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
         }
       });
       shown = list;
+      /* place first, switch on second, so the slide CSS gives an open note
+         never fires for one that is only now arriving. This works because
+         place() reads offsetHeight and so flushes layout: the new top is the
+         committed computed style before .on is ever added, leaving nothing for
+         the transition to animate from. Drop that read and arrivals will start
+         sliding in from wherever the note last sat. */
+      place(list);
       list.forEach(function (sn) {
         sn.classList.add("on");
         markOf(sn).setAttribute("aria-expanded", "true");
       });
-      place(list);
     }
-    function hide() { show([]); }
+
+    /* The gap between one line and the next is a few pixels wide, and emptying
+       the gutter while the pointer crosses it reads as a flicker. So closing
+       waits a beat, and any line found in the meantime calls it off; opening
+       never waits. hide() is the deliberate close and skips the grace. */
+    var closing = 0;
+    function want(list) {
+      if (list.length) {
+        if (closing) { clearTimeout(closing); closing = 0; }
+        show(list);
+      } else if (!closing && shown.length) {
+        closing = setTimeout(function () { closing = 0; show([]); }, 140);
+      }
+    }
+    function hide() {
+      if (closing) { clearTimeout(closing); closing = 0; }
+      show([]);
+    }
 
     /* The rect of the character immediately before the mark is the line box.
        The mark's own rect is raised and short, so it is the wrong shape to
@@ -928,7 +989,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
         box = lineOf(marks[i]);
         if (py >= box.top - PAD && py <= box.bottom + PAD) hits.push(marks[i]);
       }
-      show(hits);
+      want(hits);
     }
     function queue() {
       if (queued) return;
@@ -948,12 +1009,12 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 
     marks.forEach(function (sn) {
       var mark = sn.querySelector(".refmark");
-      mark.addEventListener("focus", function () { show([sn]); });
+      mark.addEventListener("focus", function () { want([sn]); });
       mark.addEventListener("blur", hide);
       /* a tap fires focus and then click. If click toggled, the note would open
          and shut in the same tap, so click only ever opens; tapping anywhere
          else closes. */
-      mark.addEventListener("click", function (ev) { ev.preventDefault(); show([sn]); });
+      mark.addEventListener("click", function (ev) { ev.preventDefault(); want([sn]); });
     });
     document.addEventListener("click", function (ev) {
       if (!ev.target || !ev.target.closest || !ev.target.closest(".sidenote")) hide();
