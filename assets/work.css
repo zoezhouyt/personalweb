@@ -13,7 +13,14 @@
    its styles inline because it is the page that has to paint in one request.
    If a colour changes, change it in both. */
 :root {
-  /* Plaster, walnut, espresso. Mirrors index.html: change one, change both. */
+  /* Plaster, walnut, espresso. Mirrors index.html: change one, change both.
+     The five numbered swatches everything is built from: */
+  --s1: #1a130d;  /* near-black espresso */
+  --s2: #b7a88b;  /* warm taupe */
+  --s3: #27180e;  /* dark chocolate */
+  --s4: #352d24;  /* dark stone brown */
+  --s5: #653c22;  /* chestnut */
+
   --paper: #f3eee5;
   --sunken: #e7dfd1;
   --rule: #ddd2c0;

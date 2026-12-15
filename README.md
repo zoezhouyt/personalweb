@@ -186,6 +186,36 @@ a warm bone rather than white, the hairlines are stone rather than grey, and
 the body text is a dark walnut rather than black, so nothing on the page is
 cooler than anything else.
 
+### The five swatches
+
+Everything coloured is built from five values sampled from the reference
+photographs, numbered as they were given. Nothing is invented on top of them.
+
+| | Value | What it is | Where it goes |
+|---|---|---|---|
+| `--s1` | `#1a130d` | near-black espresso | the route's dotted line, its stations, the brain's hairlines |
+| `--s2` | `#b7a88b` | warm taupe | the photo reel's scrollbar |
+| `--s3` | `#27180e` | dark chocolate | held, unassigned |
+| `--s4` | `#352d24` | dark stone brown | the LinkedIn link |
+| `--s5` | `#653c22` | chestnut | the margin notes, and the Substack link |
+
+`--s1` is darker than `--ink`, deliberately: the rail and the brain are the one
+place on the page allowed to be the heaviest thing in view. What stays
+terracotta there is only what moves — the flown stretch of line, the travelling
+cursor, the lit patch of cortex — so the section reads as dark with an accent
+rather than as an accent on its own.
+
+The margin notes are chestnut against walnut body copy, at the same weight
+rather than faded. A note is a second voice, not quieter prose, so it is told
+apart by warmth. `--s5` and `--text` are within 1.1:1 of each other in
+lightness and differ almost entirely in hue; that is the intent, and it is why
+the gutter does not look like a dimmer copy of the column.
+
+The two outside links no longer wear their brands' colours. They are `--s4` and
+`--s5`, told apart from each other by warmth.
+
+### The ground
+
 | Token | Value | What it is |
 |---|---|---|
 | `--paper` | `#f3eee5` | the plaster wall; the page ground |
@@ -197,11 +227,13 @@ cooler than anything else.
 | `--mute` | `#6b5c4d` | second-rank prose, the big year |
 | `--faint` | `#736353` | labels and dates |
 | `--accent` | `#8a4a32` | the hearth: terracotta, warm where the old red was cold |
-| `--dot-line` / `--dot-fill` | `#c3b6a2` / `#b4a692` | the rail's dots |
-| `--linkedin` / `--substack` | `#0a66c2` / `#ab3a0b` | the two outside marks |
+| `--rail` / `--atlas` | `--s1` | the route's line and stations, the brain |
+| `--note` | `--s5` | the margin notes |
+| `--dot-line` / `--dot-fill` | `--s2` | the reel's scrollbar |
+| `--linkedin` / `--substack` | `--s4` / `--s5` | the two outside links |
 
 Every text token clears 4.5:1 against the paper, which the ten-pixel labels
-need; the lowest on the page is LinkedIn blue at 4.92. Check it after any
+need; the lowest on the page is `--faint` at 4.99. Check it after any
 change rather than trusting the eye — warm colours of similar lightness look
 further apart than they measure.
 

@@ -67,6 +67,15 @@
      wall, travertine, chestnut joinery, a terracotta hearth — so the page
      reads as one material rather than as ink on white. Each text token clears
      4.5:1 on the paper, which the ten-pixel labels need. */
+  /* The five swatches, numbered as they were sent, sampled from the centre of
+     each. Everything below is built from these rather than from values I made
+     up, so a change here is a change to the whole site. */
+  --s1: #1a130d;  /* near-black espresso: the darkest thing on the page */
+  --s2: #b7a88b;  /* warm taupe */
+  --s3: #27180e;  /* dark chocolate */
+  --s4: #352d24;  /* dark stone brown */
+  --s5: #653c22;  /* chestnut */
+
   --paper: #f3eee5;    /* plaster wall */
   --sunken: #e7dfd1;   /* travertine: plates, image grounds, anything recessed */
   --rule: #ddd2c0;     /* a hairline in the same stone, never a grey line */
@@ -76,15 +85,21 @@
   --mute: #6b5c4d;
   --faint: #736353;
   --accent: #8a4a32;   /* the hearth: terracotta, warm where the old red was cold */
-  /* The two outside marks the page wears. Each is the brand's own colour where
-     that colour clears 4.5:1 against the plaster, and a deepened version where
-     it does not: at ten pixels these are small text, and Substack's #ff6719
-     manages 2.6:1 on this ground, so it is taken down to a burnt orange that
-     still reads as theirs. */
-  --linkedin: #0a66c2;
-  --substack: #ab3a0b;
-  --dot-line: #c3b6a2;
-  --dot-fill: #b4a692;
+  /* the two outside links, no longer in their brands' colours: one dark stone,
+     one chestnut, so they are told apart by warmth rather than by hue */
+  --linkedin: var(--s4);
+  --substack: var(--s5);
+  /* the margin notes. A note is a second voice, not quieter prose, so it is set
+     apart by warmth rather than by being faded: chestnut beside walnut body
+     copy, at the same weight. */
+  --note: var(--s5);
+  /* the route's line, its stations and the brain's hairlines, all in the
+     darkest swatch. What stays terracotta is what moves: the flown stretch of
+     the line, the travelling cursor and the lit patch of cortex. */
+  --rail: var(--s1);
+  --atlas: var(--s1);
+  --dot-line: var(--s2);   /* the reel's scrollbar, and nothing else now */
+  --dot-fill: var(--s2);
 
   --sans: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
@@ -243,14 +258,14 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
 .sidenote.on .note {
   display: block; margin: 0.65rem 0; padding-left: 0.9rem;
   border-left: 1px solid var(--rule);
-  font-size: 12.5px; line-height: 1.7; color: var(--mute);
+  font-size: 12.5px; line-height: 1.7; color: var(--note);
 }
 @media (min-width: 80rem) {
   .about { position: relative; }
   .note {
     display: block; position: absolute; left: 0; top: 0; width: 18.5rem; margin: 0;
     padding-left: 0.9rem; border-left: 1px solid var(--rule);
-    font-size: 12px; line-height: 1.75; color: var(--mute);
+    font-size: 12px; line-height: 1.75; color: var(--note);
     opacity: 0; transform: translateY(4px); pointer-events: none;
     /* Unhurried on the way in and out. A note still *answers* instantly: the
        band in the script decides when, so a gentler curve costs nothing in
@@ -311,11 +326,11 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
   .tl-dot {
     display: block; position: absolute; margin-left: -6.5px; top: 2.35rem;
     width: 13px; height: 13px; border-radius: 50%;
-    background: var(--paper); border: 1px solid var(--dot-line);
+    background: var(--paper); border: 1px solid var(--rail);
   }
   .tl-dot::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
-    transform: translate(-50%, -50%); border-radius: 50%; background: var(--dot-fill);
+    transform: translate(-50%, -50%); border-radius: 50%; background: var(--rail);
   }
   .tl-path {
     display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%;
@@ -326,7 +341,7 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
      Round caps on a near-zero dash give true round dots: an earlier version used
      dashes, and at this contrast the gaps read as the line being broken. */
   .tl-path .base {
-    stroke: var(--dot-line); stroke-width: 1.5;
+    stroke: var(--rail); stroke-width: 1.5;
     stroke-linecap: round; stroke-dasharray: 0.1 7;
   }
   .tl-path .lit { stroke: var(--accent); stroke-linecap: round; }
@@ -353,8 +368,6 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
     display: block; font-style: normal; font-size: 10px; line-height: 1.4;
     color: var(--mute); margin-top: 0.25rem;
   }
-  .xp.is-past .tl-dot { border-color: var(--mute); }
-  .xp.is-past .tl-dot::after { background: var(--mute); }
   .xp.is-now .tl-dot { border-color: var(--accent); }
   .xp.is-now .tl-dot::after { background: var(--accent); }
 }
@@ -1306,10 +1319,10 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
   }
 
   var ctx = canvas.getContext("2d"), W = 1, H = 1, DPR = 1;
-  var ruleCol = "#736353", accentCol = "#8a4a32";
+  var ruleCol = "#1a130d", accentCol = "#8a4a32";
   function readTokens() {
     var cs = getComputedStyle(document.documentElement);
-    ruleCol = (cs.getPropertyValue("--faint") || "#736353").trim();
+    ruleCol = (cs.getPropertyValue("--atlas") || "#1a130d").trim();
     accentCol = (cs.getPropertyValue("--accent") || "#8a4a32").trim();
   }
   function resize() {
