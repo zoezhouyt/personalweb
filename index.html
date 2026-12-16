@@ -288,15 +288,17 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
    Inside the column it was centred on the measure, which the 15rem rail and the
    22.5rem note gutter push a long way right of the middle of the page.
 
-   17rem wide is 162px tall, which lands its lowest globe on the rail's own nav,
-   level with Work and The route so far. The canopy sits on the very top edge:
-   a fixture reads as hanging only if it is attached to something, and the top
-   of the window is the only ceiling available. */
+   16rem wide is 88px tall. The drop was shortened in the file rather than by
+   scaling the whole fixture down, so the globes keep their size while the thing
+   takes half the height it did: see the Colour section of the README. The
+   canopy sits on the very top edge -- a fixture reads as hanging only if it is
+   attached to something, and the top of the window is the only ceiling
+   available. */
 .lamp {
   display: flex; justify-content: center; pointer-events: none;
   margin: 0 0 2rem; padding: 0 20px;
 }
-.lamp img { display: block; width: 100%; max-width: 17rem; height: auto; }
+.lamp img { display: block; width: 100%; max-width: 16rem; height: auto; }
 /* 0.75rem here, not more: the column's own 3rem of top padding falls between
    the lamp and the masthead as well, so this is the second half of a 60px gap
    and not the whole of it */
@@ -704,7 +706,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
      not on the measure, which is itself pushed right by the rail. Pure ornament
      -- aria-hidden -- and it fades out as it scrolls away. -->
 <div class="lamp" aria-hidden="true">
-  <img src="assets/photos/lamp.png" alt="" width="880" height="523" decoding="async">
+  <img src="assets/photos/lamp.png" alt="" width="880" height="303" decoding="async">
 </div>
 
 <div class="page">

@@ -248,8 +248,9 @@ no longer referenced; a `thumbnail.dark` key in `experiences.json` is ignored.
 ### The ceiling light
 
 `assets/photos/lamp.png` hangs over the masthead: a pendant-lamp product
-photograph Zoe supplied, cut off its flat grey studio ground and quantised to
-128 colours, which took it from 150 KB to 30 KB with no banding on the globes.
+photograph Zoe supplied, cut off its flat grey studio ground, shortened at the
+cords and quantised to 128 colours, which took it from 150 KB to 28 KB with no
+banding on the globes.
 It is **somebody else's product shot**, so if the site ever needs to be clean on
 rights this is the one file to replace.
 
@@ -268,8 +269,17 @@ of the centre of the page -- at 1440px that was 760 against a true centre of
 720, and the gap widens as the window does. Put it back in `.page` and it drifts
 right again.
 
-At `max-width: 17rem` it is 162px tall, which sets its lowest globe level with
-Work and The route so far in the rail.
+At `max-width: 16rem` it is 88px tall, ending just above About in the rail.
+
+**The drop was shortened in the file, not by scaling the fixture.** 220 rows
+were cut out of the cords and the two halves spliced back together at y=80,
+which is inside the band where the only opaque pixels are the two cords, at a
+constant x and a constant colour -- so the join is invisible and the globes keep
+the size they had while the whole thing takes 88px of height instead of 162.
+Scaling the image down instead would have reached the same height with globes
+barely 30px across. If it is ever redone from the original, cut the band, do not
+resize; and re-quantise afterwards, because splicing returns an RGBA image and
+saving that straight took the file from 30 KB back up to 77.
 
 It is decorative, `aria-hidden`, and `pointer-events: none`. A small script
 writes its opacity straight from `window.scrollY` over the distance to the
