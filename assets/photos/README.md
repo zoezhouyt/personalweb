@@ -1,3 +1,9 @@
+# Images
+
+`lamp.png` is the pendant light over the masthead — not a plate, and not a photo
+of Zoe. See the Colour section of the root README for how it was cut out and why
+it is the one file here with a rights question attached.
+
 # Photo plates for the sign-off
 
 Drop four images in here, named exactly:

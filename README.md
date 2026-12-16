@@ -245,6 +245,29 @@ computed style at load, so it follows without being told.
 Three `*-thumb-dark.png` files are still in `assets/photos/flightplan` and are
 no longer referenced; a `thumbnail.dark` key in `experiences.json` is ignored.
 
+### The ceiling light
+
+`assets/photos/lamp.png` hangs over the masthead: a pendant-lamp product
+photograph Zoe supplied, cut off its flat grey studio ground and quantised to
+128 colours, which took it from 150 KB to 30 KB with no banding on the globes.
+It is **somebody else's product shot**, so if the site ever needs to be clean on
+rights this is the one file to replace.
+
+Two details of the cut-out matter if it is ever redone. The ground was flooded
+from the four corners *and* from a seed inside the rectangle the canopy, the two
+cords and the lamp body enclose, because no corner reaches in there and that
+rectangle would otherwise have shipped as an opaque grey panel. And the pixels
+behind the alpha were painted the paper colour rather than left grey, so the
+soft edge the downscale makes blends into the plaster instead of fringing it
+with grey; change `--paper` and a faint cream halo appears.
+
+It is decorative, `aria-hidden`, and `pointer-events: none`. A small script
+writes its opacity straight from `window.scrollY` over the lamp's own height, so
+it reaches nothing exactly as its last pixel clears the top of the window. The
+opacity is written rather than transitioned on purpose: a transition chases the
+scroll a frame or two behind the finger, which reads as lag rather than as a
+fade.
+
 ## Widths
 
 Three layouts, and the reading column is 34em in all of them.
@@ -270,6 +293,18 @@ left edge of the screen.
 
 Checked at 320, 375, 390, 414, 430, 768, 1024, 1152, 1280, 1440 and 1920: no
 horizontal overflow on the home page, the work index, a case study or the 404.
+
+## The three chapters
+
+About, The route so far and Elsewhere are set 6rem apart below 66rem and 8.5rem
+apart above it, and each opens with a hairline **above** its label rather than
+under it. Over a heading a rule underlines; above one it divides, so the page
+reads as three chapters instead of as one column with headings in it.
+
+The selector is `.page > section`, and the child combinator is load-bearing: the
+year groups inside the route are `<section>` elements too, and they keep the
+plain 4rem step. Widen the selector to `section` and every year would open a
+chapter of its own.
 
 ## Writing rules
 
