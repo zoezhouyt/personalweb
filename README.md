@@ -306,6 +306,42 @@ left edge of the screen.
 Checked at 320, 375, 390, 414, 430, 768, 1024, 1152, 1280, 1440 and 1920: no
 horizontal overflow on the home page, the work index, a case study or the 404.
 
+## The rail, and the drawer it becomes
+
+Above 66rem the rail is the fixed sidebar it has always been and nothing below
+applies. Below it, the name, four links and three ways to reach her were three
+dense rows of small caps across the top of a phone before the page had said
+anything, so they move into a panel behind a button at the top left and the top
+of the phone is left to the lamp and her name.
+
+The same `<aside id="rail">` is both; only its CSS changes. Two extra elements
+exist for the narrow case, `.menu-btn` and `.scrim`, and both are `display:
+none` above 66rem, so the wide layout is byte-for-byte what it was.
+
+Three things in here are easy to get wrong, and all three were wrong first:
+
+**The panel is hidden with `visibility`, not with `transform` alone.** A drawer
+parked off-screen by transform is still in the tab order, so a keyboard walks
+into a panel nobody can see.
+
+**That `visibility` is switched with a delay, never eased.** `transition:
+visibility 0s linear 0.3s` closing, `0s linear 0s` opening. Easing a discrete
+property holds it at `hidden` for part of the way in, and the script moves focus
+into the panel on the same tick it opens it — so the focus call lands in a
+subtree still computing as hidden and is silently dropped.
+
+**Opening reads `rail.offsetHeight` before focusing.** Same class of problem one
+layer down: the class that makes the panel visible was set a statement earlier,
+and `focus()` is a no-op inside a `visibility: hidden` subtree. The read flushes
+layout so the new visibility is committed first.
+
+Closing returns focus to wherever the drawer was opened from, falling back to
+the button — `body.focus()` is a no-op, so a drawer opened by tapping would
+otherwise leave focus on a link inside a panel that has just slid away. Escape,
+the scrim and any link inside all close it; `.page` goes `inert` while it is
+open; widening the window past 66rem closes it, or the body would stay locked
+under a scrim with no button left to dismiss it.
+
 ## The three chapters
 
 About, The route so far and Elsewhere are set 6rem apart below 66rem and 8.5rem

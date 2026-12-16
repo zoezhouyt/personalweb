@@ -148,7 +148,83 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .rail .reach a::after { content: " \2197"; color: var(--accent); }
 .rail .reach a:hover { color: var(--accent); }
+/* ---- the rail as a drawer, on anything narrower than the sidebar needs ---- */
+/* Stacked across the top of a phone, the name, four links and three ways to
+   reach her were three dense rows of small caps before the page had said
+   anything. They move into a panel behind a button instead, and the top of the
+   phone is left to the lamp and her name. */
+@media (max-width: 65.99rem) {
+  .menu-btn {
+    position: fixed; z-index: 60;
+    top: calc(env(safe-area-inset-top, 0px) + 0.85rem);
+    left: max(14px, env(safe-area-inset-left, 0px));
+    width: 42px; height: 42px; display: grid; place-items: center;
+    padding: 0; border: 0; border-radius: 3px; cursor: pointer;
+    background: var(--paper); color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* three hairlines: the middle one is the element, the outer two its pseudos,
+     so the open state can fold them into a cross without extra markup */
+  .menu-btn i { position: relative; display: block; width: 19px; height: 1.5px; background: currentColor; }
+  .menu-btn i::before, .menu-btn i::after {
+    content: ""; position: absolute; left: 0; width: 19px; height: 1.5px; background: currentColor;
+  }
+  .menu-btn i::before { top: -6px; }
+  .menu-btn i::after { top: 6px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-btn i, .menu-btn i::before, .menu-btn i::after {
+      transition: transform 0.26s var(--ease), background-color 0.16s linear;
+    }
+  }
+  .menu-btn[aria-expanded="true"] i { background: transparent; }
+  .menu-btn[aria-expanded="true"] i::before { transform: translateY(6px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] i::after { transform: translateY(-6px) rotate(-45deg); }
+
+  .scrim {
+    position: fixed; inset: 0; z-index: 45; background: #241c16;
+    opacity: 0; transition: opacity 0.26s var(--ease);
+  }
+  .scrim.on { opacity: 0.34; }
+
+  .rail {
+    position: fixed; z-index: 50; inset: 0 auto 0 0;
+    width: min(21rem, 84vw); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--paper); border-right: 1px solid var(--rule);
+    padding: calc(env(safe-area-inset-top, 0px) + 4.6rem) 1.6rem 2.5rem
+             max(1.6rem, env(safe-area-inset-left, 0px));
+    /* visibility, not transform alone: a drawer parked off-screen with
+       transform is still in the tab order, so a keyboard would walk into a
+       panel nobody can see.
+
+       It is switched with a zero-length transition and a delay, never eased.
+       Easing a discrete property holds it at hidden for part of the way in,
+       and the script moves focus into the panel on the same tick it opens it,
+       so the focus call would land in a subtree still computing as hidden and
+       be dropped. Delay 0 going in, 0.3s coming out, so it turns visible at
+       once and turns hidden only after the slide has finished. */
+    visibility: hidden; transform: translateX(-100%);
+    transition: transform 0.3s var(--ease), visibility 0s linear 0.3s;
+  }
+  .rail.on {
+    visibility: visible; transform: none;
+    transition: transform 0.3s var(--ease), visibility 0s linear 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail, .scrim, .menu-btn i, .menu-btn i::before, .menu-btn i::after { transition: none; }
+  }
+  /* inside the panel it reads as the sidebar does: one thing to a line */
+  .rail .name { font-size: 12px; margin-bottom: 0; }
+  .rail nav { flex-direction: column; gap: 0; margin-top: 2rem; }
+  .rail nav a, .rail .reach a { font-size: 12px; letter-spacing: 0.8px; line-height: 2.5; }
+  .rail .reach {
+    flex-direction: column; gap: 0; align-items: flex-start;
+    margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid var(--rule);
+  }
+  .rail .reach .label { margin: 0 0 0.5rem; }
+  body.nav-open { overflow: hidden; }
+}
 @media (min-width: 66rem) {
+  .menu-btn, .scrim { display: none; }
   .rail {
     position: fixed; top: calc(env(safe-area-inset-top, 0px) + 3rem);
     left: max(2.5rem, env(safe-area-inset-left, 0px)); width: 11rem; z-index: 10; padding: 0;
@@ -584,7 +660,15 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 </head>
 <body>
 
-<aside class="rail">
+<!-- Below 66rem the rail is a drawer and these two drive it. Above it they are
+     display:none and the rail is the fixed sidebar it has always been, so the
+     wide layout is untouched. -->
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="rail">
+  <i aria-hidden="true"></i>
+</button>
+<div class="scrim" hidden></div>
+
+<aside class="rail" id="rail">
   <p class="name">Zoe Zhou</p>
   <nav>
     <a href="#about">About</a>
@@ -1568,6 +1652,94 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
   if (window.ResizeObserver) new ResizeObserver(build).observe(tl);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
   build();
+})();
+</script>
+
+<script>
+/* The rail's drawer, below 66rem only. Above it the button and the scrim are
+   display:none and none of this does anything visible, so the wide layout is
+   left exactly as it was. */
+(function () {
+  var btn = document.querySelector(".menu-btn");
+  var rail = document.getElementById("rail");
+  var scrim = document.querySelector(".scrim");
+  var page = document.querySelector(".page");
+  if (!btn || !rail || !scrim) return;
+
+  var wide = window.matchMedia("(min-width: 66rem)");
+  var open = false, lastFocus = null, hideTimer = 0;
+
+  function focusables() {
+    return [].slice.call(rail.querySelectorAll("a[href], button:not([disabled])"));
+  }
+
+  function set(next, restore) {
+    if (next === open) return;
+    open = next;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    rail.classList.toggle("on", open);
+    document.body.classList.toggle("nav-open", open);
+    /* the page behind an open drawer is not reachable: inert takes it out of
+       the tab order and off the accessibility tree in one go, and browsers
+       without it simply ignore the assignment */
+    if (page && "inert" in HTMLElement.prototype) page.inert = open;
+
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = 0; }
+    if (open) {
+      lastFocus = document.activeElement;
+      scrim.hidden = false;
+      /* one frame between unhiding the scrim and giving it the class, or there
+         is no starting opacity for the browser to transition away from */
+      requestAnimationFrame(function () { scrim.classList.add("on"); });
+      /* focus() is a no-op inside a visibility:hidden subtree, and the class
+         that makes the panel visible was set a statement ago. Reading
+         offsetHeight flushes layout so the new visibility is committed before
+         the focus lands; without it the button keeps focus and a keyboard
+         opens a panel it is not in. */
+      void rail.offsetHeight;
+      var first = focusables()[0];
+      if (first) first.focus();
+    } else {
+      scrim.classList.remove("on");
+      hideTimer = setTimeout(function () { hideTimer = 0; if (!open) scrim.hidden = true; }, 320);
+      /* back to wherever the drawer was opened from, and to the button when
+         that was nowhere: body.focus() is a no-op, so without this a drawer
+         opened by tapping would leave focus sitting on a link inside a panel
+         that has just slid off the screen. */
+      if (restore !== false) {
+        var back = (lastFocus && lastFocus.focus && lastFocus !== document.body) ? lastFocus : btn;
+        back.focus();
+      }
+      lastFocus = null;
+    }
+  }
+
+  btn.addEventListener("click", function () { set(!open); });
+  scrim.addEventListener("click", function () { set(false); });
+  /* a link closes the drawer and keeps focus where it is going, rather than
+     throwing it back to the button the reader has just finished with */
+  rail.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest("a")) set(false, false);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!open) return;
+    if (e.key === "Escape") { e.preventDefault(); set(false); return; }
+    if (e.key !== "Tab") return;
+    var list = focusables();
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* widen the window with the drawer open and the rail goes back to being the
+     sidebar, which would otherwise leave the body locked and a scrim up over a
+     layout that has no button to dismiss it */
+  function sync() { if (wide.matches) set(false, false); }
+  if (wide.addEventListener) wide.addEventListener("change", sync);
+  else if (wide.addListener) wide.addListener(sync);
 })();
 </script>
 
