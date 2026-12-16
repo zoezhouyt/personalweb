@@ -179,7 +179,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 @media (min-width: 80rem) {
   .page { margin-left: 18rem; }
-  .page > section, .masthead, footer.end, .lamp { padding-left: 22.5rem; }
+  .page > section, .masthead, footer.end { padding-left: 22.5rem; }
 }
 
 section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
@@ -198,12 +198,20 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
 .section-head h2 { font-family: var(--ui); font-size: 10.5px; letter-spacing: 1.15px; text-transform: uppercase; font-weight: 700; color: var(--ink); margin: 0; }
 
 /* ---- the ceiling light ---- */
-/* Pulled up by the column's own top padding so the canopy sits on the very top
-   edge of the page: a fixture reads as hanging only if it is attached to
-   something, and the top of the viewport is the only ceiling available. */
-.lamp { display: flex; justify-content: center; margin: 0 0 1.75rem; pointer-events: none; }
-.lamp img { display: block; width: 100%; max-width: 29rem; height: auto; }
-@media (min-width: 66rem) { .lamp { margin-top: -3rem; margin-bottom: 2.5rem; } }
+/* A child of body, not of .page, so justify-content centres it on the window.
+   Inside the column it was centred on the measure, which the 15rem rail and the
+   22.5rem note gutter push a long way right of the middle of the page.
+
+   17rem wide is 162px tall, which lands its lowest globe on the rail's own nav,
+   level with Work and The route so far. The canopy sits on the very top edge:
+   a fixture reads as hanging only if it is attached to something, and the top
+   of the window is the only ceiling available. */
+.lamp {
+  display: flex; justify-content: center; pointer-events: none;
+  margin: 0 0 1.75rem; padding: 0 20px;
+}
+.lamp img { display: block; width: 100%; max-width: 17rem; height: auto; }
+@media (min-width: 66rem) { .lamp { margin-bottom: 1.5rem; } }
 
 /* ---- masthead ---- */
 /* her face first, in a column of its own, so the page opens on a person rather
@@ -594,14 +602,15 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
   </div>
 </aside>
 
-<div class="page">
+<!-- A ceiling light, hung from the top of the window rather than from the text
+     column: it sits outside .page on purpose, so it is centred on the page and
+     not on the measure, which is itself pushed right by the rail. Pure ornament
+     -- aria-hidden -- and it fades out as it scrolls away. -->
+<div class="lamp" aria-hidden="true">
+  <img src="assets/photos/lamp.png" alt="" width="880" height="523" decoding="async">
+</div>
 
-  <!-- A ceiling light over the masthead. Pure ornament: aria-hidden, and it
-       fades out over its own height of scroll, so it belongs to the top of the
-       page and to nothing below it. -->
-  <div class="lamp" aria-hidden="true">
-    <img src="assets/photos/lamp.png" alt="" width="880" height="523" decoding="async">
-  </div>
+<div class="page">
 
   <header class="masthead">
     <img class="me" src="assets/photos/zoe.jpg" alt="Zoe Zhou" width="480" height="600" fetchpriority="high" decoding="async">
@@ -1564,9 +1573,11 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
 
 <script>
 /* The ceiling light belongs to the top of the page, so it goes out as you leave
-   it: opacity is written straight from the scroll position over the lamp's own
-   height, which puts it at nothing just as its last pixel clears the top of the
-   window. Written rather than transitioned on purpose -- a transition here would
+   it: opacity is written straight from the scroll position over the distance to
+   the lamp's own bottom edge, which puts it at nothing just as its last pixel
+   clears the top of the window. offsetTop is in that sum and not height alone,
+   because below 66rem the rail is in flow above the lamp and it starts well
+   down the page. Written rather than transitioned on purpose -- a transition here would
    chase the scroll a frame or two behind the finger, which reads as lag, not as
    a fade. The rAF gate keeps it to one write a frame however often the browser
    fires the event, and visibility takes it out of painting once it is invisible,
@@ -1577,7 +1588,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
   var queued = 0, last = -1;
   function paint() {
     queued = 0;
-    var span = lamp.offsetHeight || 240;
+    var span = (lamp.offsetTop + lamp.offsetHeight) || 240;
     var k = 1 - Math.min(1, Math.max(0, window.scrollY || 0) / span);
     k = Math.round(k * 100) / 100;
     if (k === last) return;

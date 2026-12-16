@@ -261,12 +261,24 @@ behind the alpha were painted the paper colour rather than left grey, so the
 soft edge the downscale makes blends into the plaster instead of fringing it
 with grey; change `--paper` and a faint cream halo appears.
 
+It is a child of `body`, **not** of `.page`, and that is the whole of why it
+lands in the middle of the window. Inside the column it was centred on the
+measure, which the 15rem rail and the 22.5rem note gutter push a long way right
+of the centre of the page -- at 1440px that was 760 against a true centre of
+720, and the gap widens as the window does. Put it back in `.page` and it drifts
+right again.
+
+At `max-width: 17rem` it is 162px tall, which sets its lowest globe level with
+Work and The route so far in the rail.
+
 It is decorative, `aria-hidden`, and `pointer-events: none`. A small script
-writes its opacity straight from `window.scrollY` over the lamp's own height, so
-it reaches nothing exactly as its last pixel clears the top of the window. The
-opacity is written rather than transitioned on purpose: a transition chases the
-scroll a frame or two behind the finger, which reads as lag rather than as a
-fade.
+writes its opacity straight from `window.scrollY` over the distance to the
+lamp's own bottom edge, so it reaches nothing exactly as its last pixel clears
+the top of the window. That distance is `offsetTop + offsetHeight`, not the
+height alone: below 66rem the rail is in flow above the lamp, so it starts
+around 134px down and needs the longer run. The opacity is written rather than
+transitioned on purpose: a transition chases the scroll a frame or two behind
+the finger, which reads as lag rather than as a fade.
 
 ## Widths
 
