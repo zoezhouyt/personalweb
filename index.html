@@ -296,13 +296,13 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
    available. */
 .lamp {
   display: flex; justify-content: center; pointer-events: none;
-  margin: 0 0 2rem; padding: 0 20px;
+  margin: 0 0 2.75rem; padding: 0 20px;
 }
 .lamp img { display: block; width: 100%; max-width: 16rem; height: auto; }
-/* 0.75rem here, not more: the column's own 3rem of top padding falls between
-   the lamp and the masthead as well, so this is the second half of a 60px gap
-   and not the whole of it */
-@media (min-width: 66rem) { .lamp { margin-bottom: 0.75rem; } }
+/* 2rem here, not the 2.75rem above: the column's own 3rem of top padding falls
+   between the lamp and the masthead as well, so this is the second half of an
+   80px gap and not the whole of it */
+@media (min-width: 66rem) { .lamp { margin-bottom: 2rem; } }
 
 /* ---- masthead ---- */
 /* her face first, in a column of its own, so the page opens on a person rather
@@ -715,7 +715,7 @@ footer.end .sig { font-family: var(--mono); font-size: 9px; letter-spacing: 0.6p
     <img class="me" src="assets/photos/zoe.jpg" alt="Zoe Zhou" width="480" height="600" fetchpriority="high" decoding="async">
     <div>
       <h1>Zoe Zhou</h1>
-      <p class="role"><span>BSc Psychological and Behavioural Science, LSE</span><span>Co-founder, Noetic</span></p>
+      <p class="role"><span>BSc Psychological and Behavioural Science, LSE</span><span>Co-founder, Noetic</span><span>Founder, Miku</span></p>
       <p class="quick">
         <a class="li" href="https://www.linkedin.com/in/zoezhouyt912/" rel="noopener noreferrer">LinkedIn</a>
         <a class="ss" href="https://zoezhouyt.substack.com" rel="noopener noreferrer">Substack</a>

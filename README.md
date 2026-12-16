@@ -435,6 +435,11 @@ this is the header rather than another row. The crop is 4:5, taken from a 2:3 or
 with the face set a little above centre, and it is also the `og:image`, so a link to the
 site previews as a person.
 
+The role line is three `<span>`s, one to a line: the degree, then Noetic, then
+Miku. They are hand-written here rather than read from `experiences.json`, so
+if a title changes there, change it here too -- the page would not otherwise
+disagree with itself out loud.
+
 `height: auto` on `.masthead .me` is load-bearing. The `height` attribute on an `<img>`
 is a presentational hint, a specified height beats `aspect-ratio`, and without it the
 crop renders 160 by 600 instead of 160 by 200.
