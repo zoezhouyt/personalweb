@@ -267,6 +267,16 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
    keep the smaller 4rem step, or every year would open a chapter of its own. */
 .page > section { padding-block: 6rem 0; }
 @media (min-width: 66rem) { .page > section { padding-block: 8.5rem 0; } }
+/* But the first one has no chapter above it to be divided from -- only the
+   masthead, which is the page's header and not a chapter. At the full step the
+   gap there stopped reading as a division and started reading as a hole: 136px
+   of blank between her photograph and the word About, on top of the 72px
+   already between the lamp and her photograph. The top of the page is one
+   thing (a light, a face, her first sentence) and gets a rhythm that opens
+   gently -- 60px, then 72px -- leaving the 136px step to do its real job
+   between About, The route so far and Elsewhere. */
+.page > section:first-of-type { padding-top: 3.5rem; }
+@media (min-width: 66rem) { .page > section:first-of-type { padding-top: 4.5rem; } }
 .section-head {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
   border-top: 1px solid var(--rule); padding-top: 1.15rem; margin-bottom: 2.6rem;
@@ -284,10 +294,13 @@ section { padding-block: 4rem 0; scroll-margin-top: 3rem; }
    of the window is the only ceiling available. */
 .lamp {
   display: flex; justify-content: center; pointer-events: none;
-  margin: 0 0 1.75rem; padding: 0 20px;
+  margin: 0 0 2rem; padding: 0 20px;
 }
 .lamp img { display: block; width: 100%; max-width: 17rem; height: auto; }
-@media (min-width: 66rem) { .lamp { margin-bottom: 1.5rem; } }
+/* 0.75rem here, not more: the column's own 3rem of top padding falls between
+   the lamp and the masthead as well, so this is the second half of a 60px gap
+   and not the whole of it */
+@media (min-width: 66rem) { .lamp { margin-bottom: 0.75rem; } }
 
 /* ---- masthead ---- */
 /* her face first, in a column of its own, so the page opens on a person rather

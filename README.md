@@ -354,6 +354,19 @@ year groups inside the route are `<section>` elements too, and they keep the
 plain 4rem step. Widen the selector to `section` and every year would open a
 chapter of its own.
 
+**The first one is an exception** (`.page > section:first-of-type`, 3.5rem /
+4.5rem). About has no chapter above it to be divided from -- only the masthead,
+which is the page's header. At the full step that gap stopped reading as a
+division and started reading as a hole: 136px of blank between her photograph
+and the word About, on top of 72px already between the lamp and the photograph,
+which put her first sentence 656px down a 900px screen.
+
+The top of the page is one thing -- a light, a face, her first sentence -- and
+opens gently instead. Measured at 1440: 60px lamp to masthead, 72px masthead to
+the About rule, 41px rule to the first word, first word at 580. On a phone,
+32px and 57px. The 136px step is left to do its real job between the three
+chapters.
+
 ## Writing rules
 
 The copy follows Zoe's own rules, which are not optional:
